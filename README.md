@@ -9,13 +9,13 @@ Scrape **Gupy job postings (vagas)** into JSON or CSV from Python: title, compan
 > **Em português:** extraia as **vagas da Gupy** em JSON ou CSV com Python: título, empresa, cidade, estado, modelo de trabalho, tipo de vaga, vagas PcD, prazo de inscrição e descrição completa.
 
 [Gupy](https://portal.gupy.io) is Brazil's largest applicant-tracking system and job portal (portal.gupy.io). This repository is a small, tested Python client for the hosted
-**[Gupy Jobs Scraper | Brazil Jobs with Descriptions (Gupy Portal)](https://apify.com/data_daemon/gupy-jobs-scraper)** on Apify: no browser, proxy, login or scraper maintenance on your side. Price:
+**[Gupy Jobs Scraper | Brazil Jobs & Vagas with Descriptions](https://apify.com/data_daemon/gupy-jobs-scraper)** on Apify: no browser, proxy, login or scraper maintenance on your side. Price:
 **$0.80 per 1,000 jobs, description included, plus $0.001 per run**; Apify's free plan ($5 of credit every month) covers about 6,000 jobs.
 
 ## Quick start
 
 ```bash
-pip install apify-client
+pip install -r requirements.txt    # apify-client 1.12.1 to 2.x; version 3 returns objects
 export APIFY_TOKEN=your_token      # Apify Console > Settings > Integrations
 python scrape.py --keyword "analista de dados" --max 50
 ```
@@ -103,7 +103,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install apify-client && python scrape.py --keyword "analista de dados" --only-new gupy-daily --max 0
+      - run: pip install -r requirements.txt && python scrape.py --keyword "analista de dados" --only-new gupy-daily --max 0
         env: {APIFY_TOKEN: "${{ secrets.APIFY_TOKEN }}"}
       - uses: actions/upload-artifact@v4
         with: {name: gupy-jobs, path: "gupy-jobs.*"}
@@ -122,7 +122,7 @@ curl -X POST "https://api.apify.com/v2/acts/data_daemon~gupy-jobs-scraper/run-sy
 **Apify CLI:** `apify call data_daemon/gupy-jobs-scraper --input-file examples/input.json`
 
 **No code:** open the [Actor page](https://apify.com/data_daemon/gupy-jobs-scraper), fill the form and export to CSV/Excel, or connect it to Google Sheets,
-Zapier, Make or n8n. AI agents can call it through the Apify MCP server (`https://mcp.apify.com`).
+Zapier, Make or n8n. AI agents can call it as an MCP tool: `https://mcp.apify.com/?tools=data_daemon/gupy-jobs-scraper`, with an Apify token as bearer token.
 
 ## FAQ
 
